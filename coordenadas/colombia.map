@@ -1,0 +1,71 @@
+MAP 
+    NAME colombia
+        SIZE 800 700
+        STATUS ON
+
+        EXTENT -88 -4 -67 16
+        SHAPEPATH "shape/"
+
+        FONTSET "misc/fonts/fonts.txt"
+        SYMBOLSET "misc/symbols/symbols.sym"
+
+        IMAGECOLOR 0 0 0 
+        OUTPUTFORMAT
+            NAME 'png'
+            DRIVER 'AGG/PNG'
+            MIMETYPE 'image/png'
+            IMAGEMODE RGBA
+            EXTENSION 'png'
+            TRANSPARENT OFF
+        END
+
+    
+    WEB
+        IMAGEPATH "C:/ms4w/tmp/ms_tmp/"
+        IMAGEURL "/ms_tmp/"
+    END
+
+    LAYER
+        NAME "Poligono"
+        STATUS ON
+        DATA "poligono.shp"
+        TYPE POLYGON
+        CLASS 
+            STYLE 
+                COLOR 76 40 130
+                OUTLINECOLOR 0 0 0
+            END
+        END
+    END
+
+    LAYER
+        NAME "Lineas"
+        STATUS ON
+        DATA "lineas.shp"
+        TYPE LINE
+        CLASS 
+            STYLE 
+                COLOR 250 210 1
+                OUTLINECOLOR 0 0 0
+            END
+        END
+    END
+
+    LAYER
+        CONNECTIONTYPE postgis
+        NAME "Puntos"
+        STATUS ON
+        TRANSPARENCY ALPHA
+        CONNECTION "user=postgres password=12345 dbname=prueba host=localhost port=5432"
+        DATA "geom FROM (select * FROM puntos) as puntos using unique id using SRID=4326"
+        TYPE POINT
+        CLASS 
+            STYLE 
+                SYMBOL star
+                SIZE 30
+                COLOR 165 32 25
+                OUTLINECOLOR 0 0 0
+            END
+        END
+    END
+END 
